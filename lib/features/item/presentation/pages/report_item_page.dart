@@ -137,6 +137,11 @@ class _ReportItemPageState extends ConsumerState<ReportItemPage> {
         _selectedMedia.clear();
         _selectedMedia.add(photo);
       });
+
+      // save image to server
+      await ref
+          .read(itemViewModelProvider.notifier)
+          .uploadPhoto(File(photo.path));
     }
   }
 
@@ -153,6 +158,8 @@ class _ReportItemPageState extends ConsumerState<ReportItemPage> {
             _selectedMedia.clear();
             _selectedMedia.addAll(images);
           });
+
+          // await ref.read(itemViewModelProvider.notifier).uploadPhoto(File(images.path));
         }
       } else {
         final XFile? image = await _imagePicker.pickImage(
@@ -162,11 +169,12 @@ class _ReportItemPageState extends ConsumerState<ReportItemPage> {
 
         if (image != null) {
           setState(() {
-            setState(() {
-              _selectedMedia.clear();
-              _selectedMedia.add(image);
-            });
+            _selectedMedia.clear();
+            _selectedMedia.add(image);
           });
+          await ref
+              .read(itemViewModelProvider.notifier)
+              .uploadPhoto(File(image.path));
         }
       }
     } catch (e) {
